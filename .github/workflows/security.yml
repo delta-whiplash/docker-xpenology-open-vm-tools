@@ -22,15 +22,17 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Trivy scan (fs)
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          scan-type: fs
-          scan-ref: .
-          format: sarif
-          output: trivy-fs.sarif
-          exit-code: "1"
-          severity: HIGH,CRITICAL
+      - name: Install Trivy
+        uses: aquasecurity/setup-trivy@v0.3.1
+
+      - name: Trivy scan (fs, HIGH/CRITICAL gate)
+        run: |
+          trivy fs \
+            --format sarif \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --output trivy-fs.sarif \
+            .
 
       - name: Upload SARIF report
         uses: github/codeql-action/upload-sarif@v4
@@ -48,14 +50,20 @@ jobs:
       - name: Build image
         run: docker build --pull -t ovt:scan .
 
-      - name: Trivy scan (image)
-        uses: aquasecurity/trivy-action@v0.36.0
-        with:
-          image-ref: ovt:scan
-          format: sarif
-          output: trivy-image.sarif
-          exit-code: "1"
-          severity: HIGH,CRITICAL
+      - name: Install Trivy
+        uses: aquasecurity/setup-trivy@v0.3.1
+
+      # Run trivy directly: the trivy-action's "all severities" SARIF pass
+      # would fail on base-image MEDIUM findings even though our gate is
+      # HIGH/CRITICAL only.
+      - name: Trivy scan (image, HIGH/CRITICAL gate)
+        run: |
+          trivy image \
+            --format sarif \
+            --severity HIGH,CRITICAL \
+            --exit-code 1 \
+            --output trivy-image.sarif \
+            ovt:scan
 
       - name: Upload SARIF report
         uses: github/codeql-action/upload-sarif@v4

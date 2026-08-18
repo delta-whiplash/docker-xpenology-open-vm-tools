@@ -49,6 +49,7 @@ jobs:
         with:
           context: .
           load: true
+          pull: true
           tags: localhost/ovt:test
           cache-from: type=gha
           cache-to: type=gha,mode=max

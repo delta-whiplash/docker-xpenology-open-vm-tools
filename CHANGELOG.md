@@ -4,7 +4,7 @@ All notable changes to this project are documented here. The format is based
 on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.1.0] - 2026-08-18
 
 ### Changed
 - Rebuilt the project around a modern, maintainable layout:
@@ -22,9 +22,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   - `security.yml` — Trivy (fs + image + SBOM), Gitleaks, CodeQL (workflows),
     OpenSSF Scorecard.
   - `publish.yml` — multi-arch (amd64 + arm64) release publishing to GHCR with
-    SBOM/provenance metadata.
+    SBOM/provenance attestations.
 - Dependabot configuration for the Docker base image and GitHub Actions.
 - `LICENSE` (MIT), `SECURITY.md`, `CONTRIBUTING.md`, issue/PR templates,
-  `.gitignore`, `.editorconfig`.
+  `.gitignore`, `.editorconfig`, `.gitattributes`.
 - Container images now published under
   `ghcr.io/delta-whiplash/docker-xpenology-open-vm-tools`.

@@ -1,0 +1,44 @@
+name: Bug report
+description: Report a problem with the container or the project
+title: "[Bug]: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in as much detail as possible so the
+        issue can be reproduced and fixed.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What happened, and what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: |
+        - DSM version / XPEnology loader
+        - ESXi version
+        - Image tag used
+        - Full `docker run` / `docker compose` command
+        - Docker engine version on the DSM
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Output of `docker logs <container>` (and `docker inspect` if relevant)
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues for this problem
+          required: true
+        - label: I ran the container with `--net=host` and SSH enabled on the DSM
+          required: true

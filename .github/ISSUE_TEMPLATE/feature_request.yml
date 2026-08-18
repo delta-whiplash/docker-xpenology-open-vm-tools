@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest an enhancement for this project
+title: "[Feature]: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Problem / motivation
+      description: What need does this address? What is the current pain point?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should it work? Any alternatives you considered?
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: Does it affect the Dockerfile, the scripts, the CI or the documentation?

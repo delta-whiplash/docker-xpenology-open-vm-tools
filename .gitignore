@@ -1,0 +1,15 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+*.code-workspace
+
+# Local build artifacts & logs
+*.tar
+*.tgz
+*.log
+sbom.*.json
+results.sarif

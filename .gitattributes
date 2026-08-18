@@ -1,0 +1,6 @@
+# Normalize line endings to LF everywhere (see .editorconfig).
+* text=auto eol=lf
+
+# Shell scripts and Makefiles are line-ending sensitive.
+*.sh text eol=lf
+Makefile text eol=lf

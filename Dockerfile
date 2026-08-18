@@ -35,7 +35,7 @@ RUN chmod +x /entrypoint.sh /sbin/shutdown
 
 STOPSIGNAL SIGINT
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s --retries=3 \
-  CMD pgrep -x vmtoolsd >/dev/null || exit 1
+  CMD ["sh", "-c", "pgrep -x vmtoolsd >/dev/null || exit 1"]
 
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["/usr/bin/vmtoolsd"]

@@ -1,0 +1,24 @@
+name: Keepalive
+
+# GitHub disables scheduled workflows after 60 days without repository
+# activity, which silently stops the AUR updater. This monthly empty commit
+# resets the inactivity timer.
+on:
+  schedule:
+    - cron: '17 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Empty commit
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit --allow-empty -m 'chore: keepalive'
+          git push
